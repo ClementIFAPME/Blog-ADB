@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    {# Début du bloc 'body' qui sera inséré dans le template de base #}
+
+    <h2>Répondre à {{ parentComment.auteur.nom }}</h2>
+    {# Affiche le titre avec le nom de l'auteur du commentaire auquel on répond #}
+
+    <div style="border-left:1px solid #ccc; padding-left:10px; margin-bottom:15px;">
+        <p>{{ parentComment.contenu }}</p>
+        {# Affiche le contenu du commentaire parent dans un encadré #}
+    </div>
+
+    {{ form_start(commentForm) }}
+        {# Démarre le formulaire Symfony pour la réponse au commentaire #}
+        {{ form_widget(commentForm) }}
+        {# Affiche tous les champs du formulaire #}
+        <button type="submit">Envoyer</button>
+        {# Bouton pour soumettre le formulaire #}
+    {{ form_end(commentForm) }}
+    {# Termine le formulaire #}
+
+    <a href="{{ path('article_show', {'slug': parentComment.article.slug}) }}">Retour à l'article</a>
+    {# Lien pour revenir à l'article associé au commentaire #}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<h1>{{ article.titre }}</h1>
+<p>{{ article.contenu }}</p>
+
+    <h2>Commentaires</h2>
+    {# Boucle sur chaque commentaire de l'article #}
+    {% for comment in article.commentaires %}
+        {# Inclut le template d'un commentaire individuel #}
+        {% include 'comment/_comment.html.twig' with {'comment': comment} %}
+    {% endfor %}
+
+    <h3>Ajouter un commentaire</h3>
+    {# Affiche le formulaire d'ajout de commentaire #}
+    {{ form_start(commentForm) }}
+    {{ form_widget(commentForm) }}
+    <button>Envoyer</button>
+    {{ form_end(commentForm) }}
+{% endblock %}

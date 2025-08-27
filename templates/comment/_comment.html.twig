@@ -1,0 +1,27 @@
+{# 
+    Ce template affiche un commentaire et ses réponses de façon récursive.
+    Le niveau d'imbrication est géré par la variable 'niveau' pour l'indentation visuelle.
+#}
+<div style="margin-left: {{ niveau|default(0) * 20 }}px; border-left:1px solid #ccc; padding-left:10px; margin-top:10px;">
+    <p>
+        {# Affiche le nom de l'auteur du commentaire et la date de publication #}
+        <strong>{{ comment.auteur.nom }}</strong> 
+        <small>{{ comment.datePublication|date('d/m/Y H:i') }}</small>
+    </p>
+    <p>{{ comment.contenu }}</p> {# Affiche le contenu du commentaire #}
+
+    {% if app.user %}
+        {# Lien pour répondre au commentaire, visible seulement pour les utilisateurs connectés #}
+        <a href="{{ path('commentaire_repondre', {'id': comment.id}) }}">Répondre</a>
+        {% if comment.auteur == app.user or 'ROLE_ADMIN' in app.user.roles %}
+            {# Lien pour supprimer le commentaire, visible pour l'auteur ou un admin #}
+            | <a href="{{ path('commentaire_supprimer', {'id': comment.id}) }}" 
+                 onclick="return confirm('Supprimer ce commentaire ?')">Supprimer</a>
+        {% endif %}
+    {% endif %}
+
+    {# Boucle sur les réponses du commentaire et inclusion récursive du même template #}
+    {% for reply in comment.reponses %}
+        {% include 'comment/_comment.html.twig' with {'comment': reply, 'niveau': (niveau|default(0) + 1)} %}
+    {% endfor %}
+</div>

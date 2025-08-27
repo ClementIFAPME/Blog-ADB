@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Mes Articles</h1>
+
+<a href="{{ path('article_new') }}">Créer un nouvel article</a> {# Lien pour créer un nouvel article #}
+
+<table>
+    <thead>
+        <tr>
+            <th>Titre</th> {# Colonne pour le titre de l'article #}
+            <th>Date publication</th> {# Colonne pour la date de publication #}
+            <th>Actions</th> {# Colonne pour les actions possibles (éditer, supprimer) #}
+        </tr>
+    </thead>
+    <tbody>
+    {% for article in articles %}
+        <tr>
+            <td>{{ article.titre }}</td> {# Affiche le titre de l'article #}
+            <td>{{ article.datePublication|date('d/m/Y') }}</td> {# Affiche la date de publication formatée #}
+            <td>
+                <a href="{{ path('article_edit', {'id': article.id}) }}">Éditer</a> | {# Lien pour éditer l'article #}
+                <a href="{{ path('article_delete', {'id': article.id}) }}"
+                   onclick="return confirm('Supprimer cet article ?')">Supprimer</a> {# Lien pour supprimer l'article avec confirmation #}
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="3">Aucun article trouvé</td></tr> {# Message si aucun article n'est trouvé #}
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

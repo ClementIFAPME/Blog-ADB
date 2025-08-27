@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Blog Tech{% endblock %}</title>
+    <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header>
+    <nav>
+        <!-- Lien vers la page d'accueil -->
+        <a href="{{ path('home') }}">Accueil</a>
+        {% if app.user %}
+            <!-- Si l'utilisateur est connecté, afficher les liens vers ses articles et la déconnexion -->
+            <a href="{{ path('author_articles') }}">Mes articles</a>
+            <a href="{{ path('app_logout') }}">Logout</a>
+        {% else %}
+            <!-- Sinon, afficher le lien de connexion -->
+            <a href="{{ path('app_login') }}">Login</a>
+        {% endif %}
+    </nav>
+</header>
+<main>
+    <!-- Bloc principal du contenu, à remplir dans les templates enfants -->
+    {% block body %}{% endblock %}
+</main>
+<footer>
+    <!-- Pied de page avec le nom du blog et l'année -->
+    <p>Blog Tech - 2025</p>
+</footer>
+</body>
+</html>

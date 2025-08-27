@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Recherche d'articles</h1>
+{# Titre principal de la page de recherche #}
+
+<form method="get" action="{{ path('article_search') }}">
+    {# Formulaire de recherche, envoie la requête GET vers la route 'article_search' #}
+    <input type="text" name="q" placeholder="Rechercher un article..." value="{{ query|default('') }}">
+    {# Champ texte pour saisir la requête de recherche, prérempli avec la valeur de 'query' si elle existe #}
+    <button type="submit">Rechercher</button>
+    {# Bouton pour soumettre le formulaire #}
+</form>
+
+{% if articles is defined %}
+    {# Si la variable 'articles' est définie, on affiche les résultats #}
+    <h2>Résultats pour "{{ query }}"</h2>
+    <ul>
+        {% for article in articles %}
+            {# Pour chaque article trouvé, on affiche un lien vers l'article et sa date de publication #}
+            <li>
+                <a href="{{ path('article_show', {'slug': article.slug}) }}">
+                    {{ article.titre }}
+                </a>
+                - {{ article.datePublication|date('d/m/Y') }}
+            </li>
+        {% else %}
+            {# Si aucun article n'est trouvé, on affiche un message #}
+            <li>Aucun article trouvé</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}

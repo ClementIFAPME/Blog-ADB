@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h1>Modifier l'article</h1>
+
+{{ form_start(form) }} {# Début du formulaire Symfony #}
+{{ form_widget(form) }} {# Affiche tous les champs du formulaire #}
+<button type="submit">Enregistrer</button> {# Bouton pour soumettre le formulaire #}
+{{ form_end(form) }} {# Fin du formulaire Symfony #}
+{% endblock %}

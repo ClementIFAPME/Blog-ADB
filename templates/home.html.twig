@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+{# Début du bloc 'body' qui sera inséré dans le template de base #}
+
+<h1>Articles récents</h1>
+{# Titre principal de la page #}
+
+<ul>
+    {% for article in articles %}
+        {# Boucle sur la liste des articles passée au template #}
+        <li>
+            <a href="{{ path('article_show', {'slug': article.slug}) }}">
+                {# Lien vers la page de l'article, utilisant son slug #}
+                {{ article.titre }}
+                {# Affiche le titre de l'article #}
+            </a>
+            - {{ article.datePublication|date('d/m/Y') }}
+            {# Affiche la date de publication formatée en jour/mois/année #}
+        </li>
+    {% endfor %}
+</ul>
+{# Fin de la liste des articles #}
+
+{% endblock %}
+{# Fin du bloc 'body' #}
